@@ -4,8 +4,9 @@ sys.setrecursionlimit(10000)
 def max_clique_size(adj,n):
     # Tomita MCQ branch-and-bound on bitmasks; adj[i] excludes i
     best=[0]
-    # greedy initial clique for a good lower bound
-    order=sorted(range(n),key=lambda x:-bin(adj[x]).count('1'))
+    # greedy initial clique for a good lower bound;
+    # bit_count() is the fast C popcount (vs. bin(x).count('1'))
+    order=sorted(range(n),key=lambda x:-adj[x].bit_count())
     cand=(1<<n)-1 if n else 0
     size=0
     for v in order:
